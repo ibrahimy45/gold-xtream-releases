@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Gold Xtream · Kaynak ekle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Gold Xtream</h1>
+  <p class="lead">IPTV kaynağını buradan yaz, uygulamaya güvenle gönderilsin. Bilgiler <b>bu cihazın tarayıcısında şifrelenir</b>; aradaki sunucu içeriği göremez.</p>
+  <form id="form" autocomplete="off">
+    <label>Tür
+      <select id="type"><option value="x">Xtream (sunucu, kullanıcı, şifre)</option><option value="m">M3U adresi</option></select>
+    </label>
+    <label>Ad (isteğe bağlı)<input id="name" maxlength="40" placeholder="Örn. Evdeki TV"></label>
+    <div id="xt">
+      <label>Sunucu adresi<input id="server" type="url" inputmode="url" autocapitalize="off" placeholder="http://alanadi.com:8080"></label>
+      <label>Kullanıcı adı<input id="user" autocapitalize="off"></label>
+      <label>Şifre<input id="pass" type="password" autocapitalize="off"></label>
+    </div>
+    <div id="mt" hidden>
+      <label>M3U adresi<input id="url" type="url" inputmode="url" autocapitalize="off" placeholder="http://.../get.php?username=..."></label>
+    </div>
+    <button id="send" type="submit">Gönder</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <p class="small">Bu sayfa hiçbir bilgiyi saklamaz. Bağlantı yalnızca bir kez ve 10 dakika boyunca geçerlidir.</p>
+</main>
+<script type="module" src="pair.js"></script>
+</body>
+</html>
